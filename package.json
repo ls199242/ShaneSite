@@ -10,9 +10,16 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "vue": "^3.5.0"
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^14.3.3",
+    "markdown-it-prism": "^4.0.0",
+    "prismjs": "^1.30.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.6.5"
   },
   "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
+    "@types/prismjs": "^1.26.6",
     "@vitejs/plugin-vue": "^6.0.0",
     "typescript": "~5.8.0",
     "vite": "^7.0.0",

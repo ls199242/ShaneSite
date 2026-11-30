@@ -1,12 +1,14 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
 import { profile } from '../data/content'
+
 const links = [
-  { href: '#home', label: 'Home' },
-  { href: '#about', label: '关于' },
-  { href: '#tools', label: '工具' },
-  { href: '#agent', label: 'Agent' },
-  { href: '#blog', label: '博客' },
-  { href: '#guestbook', label: '留言' },
+  { href: '#home',       label: 'Home',    isAnchor: true  },
+  { href: '#about',      label: '关于',    isAnchor: true  },
+  { href: '#tools',      label: '工具',    isAnchor: true  },
+  { href: '#agent',      label: 'Agent',   isAnchor: true  },
+  { href: '/blog',       label: '博客',    isAnchor: false },
+  { href: '#guestbook',  label: '留言',    isAnchor: true  },
 ]
 </script>
 
@@ -14,7 +16,11 @@ const links = [
   <nav>
     <div class="logo"><i class="dot" /><span>{{ profile.handle }}</span></div>
     <ul>
-      <li v-for="l in links" :key="l.href"><a :href="l.href">{{ l.label }}</a></li>
+      <li v-for="l in links" :key="l.href">
+        <!-- 博客用路由跳转，其余用锚点 -->
+        <RouterLink v-if="!l.isAnchor" :to="l.href">{{ l.label }}</RouterLink>
+        <a v-else :href="l.href">{{ l.label }}</a>
+      </li>
     </ul>
   </nav>
 </template>
@@ -31,7 +37,8 @@ nav {
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); animation: pulse 2s infinite; }
 @keyframes pulse { 50% { opacity: 0.35; } }
 ul { display: flex; gap: 4px; list-style: none; padding: 0; }
-a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 14px; border-radius: 999px; transition: 0.25s; white-space: nowrap; }
-a:hover { color: var(--text); background: var(--glass); }
-@media (max-width: 760px) { .logo span { display: none; } a { padding: 6px 8px; font-size: 13px; } }
+a, :deep(a) { color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 14px; border-radius: 999px; transition: 0.25s; white-space: nowrap; display: block; }
+a:hover, :deep(a:hover), :deep(a.router-link-active) { color: var(--text); background: var(--glass); }
+:deep(a.router-link-active) { color: var(--b); }
+@media (max-width: 760px) { .logo span { display: none; } a, :deep(a) { padding: 6px 8px; font-size: 13px; } }
 </style>
