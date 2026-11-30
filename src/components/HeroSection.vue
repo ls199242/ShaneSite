@@ -5,7 +5,7 @@ const typed = useTypewriter(profile.typing)
 </script>
 
 <template>
-  <section class="hero">
+  <section id="home" class="hero">
     <div class="tag"><i class="dot" />{{ profile.status }}</div>
     <h1>Hi，我是 <span class="grad">{{ profile.name }}</span><span class="sub">AI时代，探索新的创造与生活方式..</span></h1>
     <p class="lead">
@@ -20,7 +20,7 @@ const typed = useTypewriter(profile.typing)
 </template>
 
 <style scoped>
-.hero { min-height: 82vh; display: flex; flex-direction: column; justify-content: center; padding-top: 60px; }
+.hero { min-height: 82vh; display: flex; flex-direction: column; justify-content: center; padding-top: 60px; scroll-margin-top: 120px; }
 .tag {
   display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-bottom: 28px;
   font-family: var(--mono); font-size: 12.5px; color: var(--b); padding: 6px 14px; border-radius: 999px;

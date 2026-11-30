@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { profile } from '../data/content'
 const links = [
+  { href: '#home', label: 'Home' },
   { href: '#about', label: '关于' },
   { href: '#tools', label: '工具' },
   { href: '#agent', label: 'Agent' },
   { href: '#blog', label: '博客' },
+  { href: '#guestbook', label: '留言' },
 ]
 </script>
 
@@ -29,7 +31,7 @@ nav {
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); animation: pulse 2s infinite; }
 @keyframes pulse { 50% { opacity: 0.35; } }
 ul { display: flex; gap: 4px; list-style: none; padding: 0; }
-a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 14px; border-radius: 999px; transition: 0.25s; }
+a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 14px; border-radius: 999px; transition: 0.25s; white-space: nowrap; }
 a:hover { color: var(--text); background: var(--glass); }
 @media (max-width: 760px) { .logo span { display: none; } a { padding: 6px 8px; font-size: 13px; } }
 </style>

@@ -1,17 +1,28 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import AuroraBackground from './components/AuroraBackground.vue'
 import NavBar from './components/NavBar.vue'
 import HeroSection from './components/HeroSection.vue'
 import SectionBlock from './components/SectionBlock.vue'
 import GlassCard from './components/GlassCard.vue'
 import AgentTerminal from './components/AgentTerminal.vue'
+import GuestbookSection from './components/GuestbookSection.vue'
+import BackToTop from './components/BackToTop.vue'
+import { useSiteStats } from './composables/useSiteStats'
 import { profile, tools, agent, posts } from './data/content'
+
+const { stats, loadStats, incrementMessages } = useSiteStats()
+
+onMounted(() => {
+  void loadStats()
+})
 </script>
 
 <template>
   <AuroraBackground />
   <NavBar />
-  <main>
+  <main tabindex="-1">
+    <div class="scroll-sentinel" aria-hidden="true" />
     <HeroSection />
 
     <SectionBlock id="about" title="关于我">
@@ -21,8 +32,22 @@ import { profile, tools, agent, posts } from './data/content'
           <div class="meta"><span v-for="s in profile.skills" :key="s" class="chip">{{ s }}</span></div>
         </GlassCard>
         <GlassCard class="stats">
-          <div v-for="s in profile.stats" :key="s.label" class="stat">
-            <b>{{ s.value }}</b><span>{{ s.label }}</span>
+          <div class="stats-grid">
+            <div v-for="s in profile.stats" :key="s.label" class="stat">
+              <b>{{ s.value }}</b><span>{{ s.label }}</span>
+            </div>
+          </div>
+          <div class="stats-divider" aria-hidden="true" />
+          <div class="stats-grid live" aria-label="站点实时统计">
+            <div class="stat">
+              <b>{{ stats ? stats.total : '--' }}</b><span>总访问</span>
+            </div>
+            <div class="stat">
+              <b>{{ stats ? stats.today : '--' }}</b><span>今日访问</span>
+            </div>
+            <div class="stat">
+              <b>{{ stats ? stats.messages : '--' }}</b><span>留言数</span>
+            </div>
           </div>
         </GlassCard>
       </div>
@@ -66,8 +91,13 @@ import { profile, tools, agent, posts } from './data/content'
       </div>
     </SectionBlock>
 
+    <SectionBlock id="guestbook" title="留言板">
+      <GuestbookSection @posted="incrementMessages" />
+    </SectionBlock>
+
     <footer>© 2026 {{ profile.name }}</footer>
   </main>
+  <BackToTop />
 </template>
 
 <style scoped>
@@ -75,7 +105,10 @@ import { profile, tools, agent, posts } from './data/content'
 .cards.wide { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .about { display: grid; gap: 16px; grid-template-columns: 1.4fr 1fr; }
 .big { font-size: 16px; white-space: pre-line; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 12px; align-content: center; }
+.stats { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.stats-divider { height: 1px; background: var(--line); }
+.stats-grid.live .stat b { font-size: 24px; font-family: var(--mono); }
 .stat b { display: block; font-size: 30px; letter-spacing: -0.02em; background: linear-gradient(90deg, var(--b), var(--c)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .stat span { font-size: 13px; color: var(--muted); }
 .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.05); }
