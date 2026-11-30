@@ -7,7 +7,7 @@ const typed = useTypewriter(profile.typing)
 <template>
   <section class="hero">
     <div class="tag"><i class="dot" />{{ profile.status }}</div>
-    <h1>你好，我是 <span class="grad">{{ profile.name }}</span><br />做工具，也做 Agent。</h1>
+    <h1>Hi，我是 <span class="grad">{{ profile.name }}</span><span class="sub">AI时代，探索新的创造与生活方式..</span></h1>
     <p class="lead">
       {{ profile.intro }}<br />
       <span class="type">{{ typed }}</span><i class="caret" />
@@ -28,6 +28,7 @@ const typed = useTypewriter(profile.typing)
 }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
 h1 { font-size: clamp(40px, 8vw, 88px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; }
+.sub { display: block; margin-top: 14px; font-size: clamp(24px, 4.2vw, 48px); line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; }
 .lead { margin-top: 24px; max-width: 600px; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
 .type { color: var(--text); font-family: var(--mono); font-size: 0.92em; }
 .caret { display: inline-block; width: 9px; height: 1.1em; background: var(--b); vertical-align: -3px; margin-left: 2px; animation: blink 1s steps(1) infinite; }

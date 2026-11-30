@@ -5,7 +5,7 @@ export const profile = {
   status: '正在构建 · Building in public',
   intro: '后端开发 / AI 探索者。喜欢把想法变成好用的东西。',
   typing: ['> 正在编写下一个小工具…', '> 训练一个会用工具的 Agent…', '> 把博客写成长期资产…'],
-  about: '12 年后端开发 & AI 探索者，用工程思维把想法落地；生活里是爱出发的旅行探险家，也是球场上的羽毛球爱好者。',
+  about: '后端开发 & AI 探索者。\n旅行探险家。\n羽球爱好者。',
   skills: ['Java', '分布式架构', 'AI Agent', 'RAG', 'MCP'],
   stats: [
     { value: '12+', label: '年经验' },

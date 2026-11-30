@@ -74,7 +74,7 @@ import { profile, tools, agent, posts } from './data/content'
 .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
 .cards.wide { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .about { display: grid; gap: 16px; grid-template-columns: 1.4fr 1fr; }
-.big { font-size: 16px; }
+.big { font-size: 16px; white-space: pre-line; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 12px; align-content: center; }
 .stat b { display: block; font-size: 30px; letter-spacing: -0.02em; background: linear-gradient(90deg, var(--b), var(--c)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .stat span { font-size: 13px; color: var(--muted); }
