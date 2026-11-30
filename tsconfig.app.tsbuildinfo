@@ -1,0 +1,1 @@
+{"root":["./src/main.ts","./src/composables/usetypewriter.ts","./src/data/content.ts","./src/directives/reveal.ts","./src/app.vue","./src/components/agentterminal.vue","./src/components/aurorabackground.vue","./src/components/glasscard.vue","./src/components/herosection.vue","./src/components/navbar.vue","./src/components/sectionblock.vue","./vite.config.ts"],"version":"5.8.3"}
