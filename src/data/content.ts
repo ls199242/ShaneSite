@@ -38,16 +38,21 @@ export const agent = {
 
 export const posts = [
   {
-    title: '我是如何搭建个人 Agent 的',
-    desc: '从工具调用到记忆系统的一次完整复盘。',
-    date: '2026.11.20',
+    title: 'Single Agent 还是 Multi-Agent？Supervisor、Handoff 与协同边界',
+    desc: '多 Agent 架构在演示里很酷，上线后延迟和调试复杂度却容易翻倍。复盘什么时候该拆、什么时候老实用单 Agent。',
+    date: '2026.11.26',
     href: '#blog'
   },
   {
-    title: '玻璃拟态与极光背景的实现细节',
-    desc: 'backdrop-filter、模糊光斑与性能取舍。',
-    date: '2026.11.02',
+    title: 'Agent 生产级安全护栏：Prompt 注入防御、沙箱隔离与 HITL 人工确认',
+    desc: 'Agent 能查库、发消息、跑脚本之后，安全边界就从「防嘴脏」变成了「防越权」。聊聊落地的三道硬防线。',
+    date: '2026.11.15',
     href: '#blog'
   },
-  { title: '做小工具的三条原则', desc: '小而快、可分享、零注册。', date: '2026.10.15', href: '#blog' }
+  {
+    title: 'Agent 全链路可观测性：Trace 树追踪、工具耗时归因与轨迹回放',
+    desc: 'Agent 线上答偏了最怕「复现不了」。把每次推理和工具调用串成 OpenTelemetry Trace 树，实现离线一键 Replay。',
+    date: '2026.11.04',
+    href: '#blog'
+  }
 ]
