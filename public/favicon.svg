@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="clip">
+      <rect x="2" y="2" width="60" height="60" rx="16" />
+    </clipPath>
+    <radialGradient id="g1" cx="20%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#7c5cff" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#7c5cff" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="g2" cx="85%" cy="85%" r="65%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+      <stop offset="50%" stop-color="#7c5cff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.32" />
+    </linearGradient>
+    <linearGradient id="f1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e5dcff" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+    <linearGradient id="f2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c5cff" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+    <linearGradient id="f3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#34d399" />
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="#05060d" />
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g1)" />
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g2)" />
+  </g>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" fill="none" stroke="url(#rim)" stroke-width="1.5" />
+  <path d="M 23 13 L 46 13 L 42 21.5 L 26 21.5 L 16.5 24.5 Z" fill="url(#f1)" />
+  <path d="M 26 21.5 L 47.5 39.5 L 38 42.5 L 16.5 24.5 Z" fill="url(#f2)" />
+  <path d="M 47.5 39.5 L 41 51 L 18 51 L 22 42.5 L 38 42.5 Z" fill="url(#f3)" />
+</svg>
